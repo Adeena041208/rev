@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AreaVibe — Find your kind of place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">area<span class="logo-accent">vibe</span></div>
+    <div class="nav-right">
+      <button class="btn-ghost" onclick="openModal('addPlaceModal')"><i class="ti ti-plus"></i> Add place</button>
+      <button class="btn-primary" onclick="openModal('addReviewModal')"><i class="ti ti-edit"></i> Write review</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">community-powered discovery</p>
+    <h1 class="hero-headline">Find your kind of place.<br/><em>Not just a flat — a vibe.</em></h1>
+    <p class="hero-sub">Know before you move. Which buildings allow bachelors, non-veg, pets, parties — straight from residents who live there.</p>
+    <div class="search-wrap">
+      <div class="search-box">
+        <i class="ti ti-map-pin search-icon"></i>
+        <input type="text" id="mainSearch" placeholder="Search area, locality, building name..." oninput="filterAndRender()"/>
+        <button class="search-btn" onclick="filterAndRender()">Search</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="statPlaces">0</span><span class="stat-label">places reviewed</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num" id="statReviews">0</span><span class="stat-label">resident reviews</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num" id="statCities">0</span><span class="stat-label">cities covered</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters-section">
+  <div class="container">
+    <div class="filters-grid">
+
+      <div class="filter-group">
+        <div class="filter-label">Vibe</div>
+        <div class="tag-row" id="vibeTagRow">
+          <button class="vibe-tag" data-type="vibe" data-val="party" onclick="toggleFilter(this)"><i class="ti ti-confetti"></i> Party</button>
+          <button class="vibe-tag" data-type="vibe" data-val="chill" onclick="toggleFilter(this)"><i class="ti ti-leaf"></i> Chill</button>
+          <button class="vibe-tag" data-type="vibe" data-val="silent" onclick="toggleFilter(this)"><i class="ti ti-moon"></i> Silent</button>
+          <button class="vibe-tag" data-type="vibe" data-val="social" onclick="toggleFilter(this)"><i class="ti ti-users"></i> Social</button>
+          <button class="vibe-tag" data-type="vibe" data-val="family" onclick="toggleFilter(this)"><i class="ti ti-home-heart"></i> Family</button>
+          <button class="vibe-tag" data-type="vibe" data-val="student" onclick="toggleFilter(this)"><i class="ti ti-school"></i> Student</button>
+          <button class="vibe-tag" data-type="vibe" data-val="nightlife" onclick="toggleFilter(this)"><i class="ti ti-glass-cocktail"></i> Nightlife</button>
+          <button class="vibe-tag" data-type="vibe" data-val="workfromhome" onclick="toggleFilter(this)"><i class="ti ti-device-laptop"></i> WFH</button>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">Building rules</div>
+        <div class="tag-row">
+          <button class="rule-tag" data-type="rule" data-val="bachelor" onclick="toggleFilter(this)">Bachelor ✓</button>
+          <button class="rule-tag" data-type="rule" data-val="nonveg" onclick="toggleFilter(this)">Non-veg ✓</button>
+          <button class="rule-tag" data-type="rule" data-val="pets" onclick="toggleFilter(this)">Pets ✓</button>
+          <button class="rule-tag" data-type="rule" data-val="guests" onclick="toggleFilter(this)">Guests ✓</button>
+          <button class="rule-tag" data-type="rule" data-val="parties" onclick="toggleFilter(this)">Parties ✓</button>
+          <button class="rule-tag" data-type="rule" data-val="smoking" onclick="toggleFilter(this)">Smoking ✓</button>
+        </div>
+      </div>
+
+      <div class="filter-row-inline">
+        <div class="filter-group-sm">
+          <div class="filter-label">Type</div>
+          <div class="tag-row">
+            <button class="type-tag" data-type="ptype" data-val="flat" onclick="toggleFilter(this)">Apartment</button>
+            <button class="type-tag" data-type="ptype" data-val="pg" onclick="toggleFilter(this)">PG</button>
+            <button class="type-tag" data-type="ptype" data-val="society" onclick="toggleFilter(this)">Gated society</button>
+            <button class="type-tag" data-type="ptype" data-val="villa" onclick="toggleFilter(this)">Villa</button>
+          </div>
+        </div>
+        <div class="filter-group-sm">
+          <div class="filter-label">Rent range</div>
+          <div class="tag-row">
+            <button class="type-tag" data-type="budget" data-val="budget" onclick="toggleFilter(this)">Under ₹10k</button>
+            <button class="type-tag" data-type="budget" data-val="mid" onclick="toggleFilter(this)">₹10k–25k</button>
+            <button class="type-tag" data-type="budget" data-val="premium" onclick="toggleFilter(this)">₹25k+</button>
+          </div>
+        </div>
+        <div class="filter-group-sm">
+          <div class="filter-label">City</div>
+          <div class="tag-row">
+            <button class="type-tag" data-type="city" data-val="Bengaluru" onclick="toggleFilter(this)">Bengaluru</button>
+            <button class="type-tag" data-type="city" data-val="Chennai" onclick="toggleFilter(this)">Chennai</button>
+            <button class="type-tag" data-type="city" data-val="Mumbai" onclick="toggleFilter(this)">Mumbai</button>
+            <button class="type-tag" data-type="city" data-val="Hyderabad" onclick="toggleFilter(this)">Hyderabad</button>
+            <button class="type-tag" data-type="city" data-val="Pune" onclick="toggleFilter(this)">Pune</button>
+            <button class="type-tag" data-type="city" data-val="Dubai" onclick="toggleFilter(this)">Dubai</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- active filters bar -->
+    <div class="active-bar" id="activeBar"></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section">
+  <div class="container">
+    <div class="results-header">
+      <div class="results-meta">
+        <span class="results-count" id="resultsCount">All places</span>
+        <span class="results-sub" id="resultsSub"></span>
+      </div>
+      <div class="sort-wrap">
+        <select class="sort-select" onchange="currentSort=this.value;filterAndRender()">
+          <option value="rating">Top rated</option>
+          <option value="reviews">Most reviewed</option>
+          <option value="recent">Recently added</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <div class="empty-state" id="emptyState" style="display:none">
+      <i class="ti ti-mood-empty"></i>
+      <p>No places match your filters.</p>
+      <button class="btn-ghost" onclick="clearAllFilters()">Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal" onclick="closeModalIfOverlay(event,'detailModal')">
+  <div class="modal modal-lg">
+    <button class="modal-close" onclick="closeModal('detailModal')"><i class="ti ti-x"></i></button>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- ADD REVIEW MODAL -->
+<div class="modal-overlay" id="addReviewModal" onclick="closeModalIfOverlay(event,'addReviewModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addReviewModal')"><i class="ti ti-x"></i></button>
+    <h2 class="modal-title">Write a review</h2>
+    <p class="modal-sub">Help others know what it's really like to live there</p>
+    <div class="form-group">
+      <label class="form-label">Building / area name</label>
+      <input type="text" class="form-input" id="rv_place" placeholder="e.g. Koramangala Heights, Bengaluru"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Overall rating</label>
+      <div class="star-row" id="starRow">
+        <button class="star-btn" data-val="1" onclick="setRating(1)"><i class="ti ti-star"></i></button>
+        <button class="star-btn" data-val="2" onclick="setRating(2)"><i class="ti ti-star"></i></button>
+        <button class="star-btn" data-val="3" onclick="setRating(3)"><i class="ti ti-star"></i></button>
+        <button class="star-btn" data-val="4" onclick="setRating(4)"><i class="ti ti-star"></i></button>
+        <button class="star-btn" data-val="5" onclick="setRating(5)"><i class="ti ti-star"></i></button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Vibe tags (pick all that apply)</label>
+      <div class="tag-row" id="reviewVibeTags">
+        <button class="vibe-tag sm" data-val="party" onclick="toggleReviewTag(this,'vibe')">Party</button>
+        <button class="vibe-tag sm" data-val="chill" onclick="toggleReviewTag(this,'vibe')">Chill</button>
+        <button class="vibe-tag sm" data-val="silent" onclick="toggleReviewTag(this,'vibe')">Silent</button>
+        <button class="vibe-tag sm" data-val="social" onclick="toggleReviewTag(this,'vibe')">Social</button>
+        <button class="vibe-tag sm" data-val="family" onclick="toggleReviewTag(this,'vibe')">Family</button>
+        <button class="vibe-tag sm" data-val="student" onclick="toggleReviewTag(this,'vibe')">Student</button>
+        <button class="vibe-tag sm" data-val="nightlife" onclick="toggleReviewTag(this,'vibe')">Nightlife</button>
+        <button class="vibe-tag sm" data-val="workfromhome" onclick="toggleReviewTag(this,'vibe')">WFH</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Building rules (what's actually allowed)</label>
+      <div class="rules-form-grid" id="reviewRulesGrid">
+        <div class="rule-form-item">
+          <span class="rule-form-label">Bachelor</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="bachelor" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="bachelor" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="bachelor" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+        <div class="rule-form-item">
+          <span class="rule-form-label">Non-veg</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="nonveg" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="nonveg" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="nonveg" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+        <div class="rule-form-item">
+          <span class="rule-form-label">Pets</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="pets" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="pets" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="pets" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+        <div class="rule-form-item">
+          <span class="rule-form-label">Guests (overnight)</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="guests" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="guests" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="guests" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+        <div class="rule-form-item">
+          <span class="rule-form-label">Parties</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="parties" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="parties" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="parties" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+        <div class="rule-form-item">
+          <span class="rule-form-label">Smoking</span>
+          <div class="rule-toggle-row">
+            <button class="rtoggle" data-rule="smoking" data-val="yes" onclick="setRule(this)">Yes</button>
+            <button class="rtoggle" data-rule="smoking" data-val="partial" onclick="setRule(this)">Depends</button>
+            <button class="rtoggle" data-rule="smoking" data-val="no" onclick="setRule(this)">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your review</label>
+      <textarea class="form-input" id="rv_text" rows="4" placeholder="What's it actually like living here? Noise levels, community, management, surprises..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your name (optional)</label>
+      <input type="text" class="form-input" id="rv_name" placeholder="Anonymous"/>
+    </div>
+    <button class="btn-primary full-width" onclick="submitReview()">Submit review</button>
+  </div>
+</div>
+
+<!-- ADD PLACE MODAL -->
+<div class="modal-overlay" id="addPlaceModal" onclick="closeModalIfOverlay(event,'addPlaceModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addPlaceModal')"><i class="ti ti-x"></i></button>
+    <h2 class="modal-title">Add a place</h2>
+    <p class="modal-sub">Know a building that should be here?</p>
+    <div class="form-group">
+      <label class="form-label">Building / complex name</label>
+      <input type="text" class="form-input" id="ap_name" placeholder="e.g. Greenpark Residency"/>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Locality</label>
+        <input type="text" class="form-input" id="ap_locality" placeholder="e.g. Koramangala"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">City</label>
+        <input type="text" class="form-input" id="ap_city" placeholder="e.g. Bengaluru"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Type</label>
+        <select class="form-input" id="ap_type">
+          <option value="flat">Apartment / flat</option>
+          <option value="pg">PG / hostel</option>
+          <option value="society">Gated society</option>
+          <option value="villa">Villa / row house</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Rent range</label>
+        <select class="form-input" id="ap_budget">
+          <option value="budget">Under ₹10,000</option>
+          <option value="mid">₹10,000 – ₹25,000</option>
+          <option value="premium">₹25,000+</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Primary vibes</label>
+      <div class="tag-row" id="addPlaceVibeTags">
+        <button class="vibe-tag sm" data-val="party" onclick="toggleNewPlaceTag(this,'vibe')">Party</button>
+        <button class="vibe-tag sm" data-val="chill" onclick="toggleNewPlaceTag(this,'vibe')">Chill</button>
+        <button class="vibe-tag sm" data-val="silent" onclick="toggleNewPlaceTag(this,'vibe')">Silent</button>
+        <button class="vibe-tag sm" data-val="social" onclick="toggleNewPlaceTag(this,'vibe')">Social</button>
+        <button class="vibe-tag sm" data-val="family" onclick="toggleNewPlaceTag(this,'vibe')">Family</button>
+        <button class="vibe-tag sm" data-val="student" onclick="toggleNewPlaceTag(this,'vibe')">Student</button>
+        <button class="vibe-tag sm" data-val="nightlife" onclick="toggleNewPlaceTag(this,'vibe')">Nightlife</button>
+        <button class="vibe-tag sm" data-val="workfromhome" onclick="toggleNewPlaceTag(this,'vibe')">WFH</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Short description</label>
+      <textarea class="form-input" id="ap_desc" rows="2" placeholder="One sentence about this place..."></textarea>
+    </div>
+    <button class="btn-primary full-width" onclick="addPlace()">Add place</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+  <div class="container">
+    <span class="logo">area<span class="logo-accent">vibe</span></span>
+    <span class="footer-tag">community-powered. no ads. no agents.</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
